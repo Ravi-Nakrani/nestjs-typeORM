@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+      "module": "commonjs",
+      "emitDecoratorMetadata": true,
+      "experimentalDecorators": true,
+      "target": "es2017",
+      "sourceMap": true,
+      "outDir": "./build",
+      "baseUrl": "./",
+      "strictNullChecks": false,
+      "forceConsistentCasingInFileNames": false,
+    },
+    "exclude": ["node_modules","build"],
+  }
