@@ -1,20 +1,28 @@
+import { User } from './models/user.model';
 import { AppController } from './app.controller';
 import {Module} from "@nestjs/common";
 import { AppService } from 'app.service';
 import {TypeOrmModule} from "@nestjs/typeorm";
 import * as dotenv from "dotenv";
+import { UserModule } from 'app/user/user.module';
+import { AddressModule } from 'app/address/address.module';
+import { PostModule } from 'app/posts/posts.module';
+import { GroupModule } from 'app/groups/groups.module';
 dotenv.config();
 
 @Module({
-    imports: [TypeOrmModule.forRoot({
+    imports: [UserModule, AddressModule, PostModule, GroupModule,
+        TypeOrmModule.forRoot({
         type : 'mysql',
         host: process.env.DB_HOST,
         port: parseInt(process.env.DB_PORT),
         username: process.env.DB_USERNAME,
         password: process.env.DB_PASSWORD,
         database: process.env.DB_DATABASE,
-        entities: [],
+        entities: [User],
         autoLoadEntities : true,
+        synchronize : true, //do not use it in production, use migrations instead
+        
     })],
     controllers : [AppController],
     providers : [AppService],
