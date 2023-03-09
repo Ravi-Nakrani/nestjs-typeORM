@@ -15,14 +15,16 @@ dotenv.config();
         TypeOrmModule.forRoot({
         type : 'mysql',
         host: process.env.DB_HOST,
-        port: parseInt(process.env.DB_PORT),
+        port: +process.env.DB_PORT,
         username: process.env.DB_USERNAME,
         password: process.env.DB_PASSWORD,
         database: process.env.DB_DATABASE,
         entities: [User],
         autoLoadEntities : true,
-        synchronize : true, //do not use it in production, use migrations instead
-        
+        synchronize : false, //do not use it in production, use migrations instead
+        cache : true,
+        migrations: ["build/migrations/*.js"],
+        migrationsRun : true, // if you want to run migration when server starts
     })],
     controllers : [AppController],
     providers : [AppService],

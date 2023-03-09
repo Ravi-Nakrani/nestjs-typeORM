@@ -1,5 +1,5 @@
 import { Groups } from './groups.model';
-import { Column, Entity, JoinColumn, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Address } from "./address.model";
 import { Posts } from "./posts.model";
 
@@ -23,6 +23,18 @@ export class User {
     @Column({ default: true })
     isActive: boolean;
 
+    @Column({default : 10})
+    count : number;
+
+    @CreateDateColumn()
+    createdAt : Date;
+    
+    @UpdateDateColumn()
+    updatedAt : Date;
+    
+    @DeleteDateColumn()
+    deletedAt : Date;
+    
     @OneToOne(() => Address, (address) => address.user, {cascade : true, eager : true})
     @JoinColumn()
     address : Address;

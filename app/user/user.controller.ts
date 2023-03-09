@@ -15,4 +15,9 @@ export class UserController {
     async createUser(@Body() userData ) {
         return await this.userService.createUser(userData);
     }
+
+    @Get('db-query')
+    async performQuery() {
+        return await this.userService.performQuery();
+    }
 }
