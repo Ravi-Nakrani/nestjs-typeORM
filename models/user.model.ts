@@ -1,5 +1,5 @@
 import { Groups } from './groups.model';
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToMany, ManyToOne, OneToMany, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { AfterInsert, AfterLoad, BeforeInsert, Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, ManyToMany, ManyToOne, OneToMany, OneToOne, Point, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Address } from "./address.model";
 import { Posts } from "./posts.model";
 
@@ -26,6 +26,9 @@ export class User {
     @Column({default : 10})
     count : number;
 
+    @Column({default : false})
+    verified : boolean;
+
     @CreateDateColumn()
     createdAt : Date;
     
@@ -44,4 +47,19 @@ export class User {
 
     @ManyToMany(() => Groups, (groups) => groups.members)
     groups : Groups[];
+
+    @AfterLoad()
+    afterLoad(){
+        console.log("data has been loaded")
+    }
+    
+    @AfterInsert()
+    afterInsert() {
+        console.log("data has been inserted")
+    }
+
+    @BeforeInsert()
+    beforeInsert() {
+        // console.log("data.name", this.firstName.concat(" ", this.lastName))
+    }
 }

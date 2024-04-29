@@ -10,5 +10,5 @@
       "strictNullChecks": false,
       "forceConsistentCasingInFileNames": false,
     },
-    "exclude": ["node_modules","build"],
+    "exclude": ["node_modules","build","test.ts"],
   }

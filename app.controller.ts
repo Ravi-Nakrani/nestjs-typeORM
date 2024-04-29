@@ -10,4 +10,9 @@ export class AppController {
     getServer() {
         return this.appService.getServer();
     }
+
+    @Get('lazy')
+    lazyLoadModule(){
+        return this.appService.lazyModule();
+    }
 }

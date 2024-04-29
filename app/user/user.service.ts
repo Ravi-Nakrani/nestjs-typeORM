@@ -15,6 +15,11 @@ export class UserService {
         return await this.userRepository.find();
     }
 
+    async isVerified(userId) {
+        // return await this.userRepository.findOne({where : {id : 1}, select : ["verified"]})
+        return await this.userRepository.findOne({where : {id : userId}})
+    }
+
     async createUser(userData) {
         try {
             let user = new User();
@@ -29,6 +34,7 @@ export class UserService {
         // return await this.userRepository.query('SELECT * FROM user RIGHT JOIN address ON `user.addressId` = `address.id`'); //not working
         // return await this.userRepository.query('SELECT * FROM `user` u RIGHT JOIN address a ON u.addressId = a.id;');
         // return await this.userRepository.query('SELECT * FROM `user` RIGHT JOIN address ON user.addressId = address.id ;')
+        return await this.userRepository.query("SELECT * FROM `user` WHERE location IS NOT NULL")
 
         // return await this.userRepository.findAndCount({where : {isActive : true}})
         // const user =  this.userRepository.create();
@@ -83,6 +89,6 @@ export class UserService {
         // .leftJoinAndSelect("user.posts", "posts").leftJoinAndSelect("user.groups", "groups").leftJoinAndSelect("user.address", "address")
         // .getMany()
 
-        return await this.userRepository.createQueryBuilder('user').leftJoin("user.posts", "posts").getMany()
+        // return await this.userRepository.createQueryBuilder('user').leftJoin("user.posts", "posts").getMany()
     }
 }
